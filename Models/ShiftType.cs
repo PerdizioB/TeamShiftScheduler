@@ -1,24 +1,79 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel;
 
 namespace TeamShiftScheduler.Models
 {
-    public class ShiftType
+    public class ShiftType : INotifyPropertyChanged
     {
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private string name;
+        private TimeSpan startTime;
+        private TimeSpan endTime;
+
         public int Id { get; set; }
 
-        public string Name { get; set; }         // Ex: "Day Shift", "Night Shift"
-        public TimeSpan StartTime { get; set; }  // Ex: 08:00
-        public TimeSpan EndTime { get; set; }    // Ex: 16:30 ou 18:00
+        public string Name
+        {
+            get => name;
+            set
+            {
+                if (name != value)
+                {
+                    name = value;
+                    OnPropertyChanged(nameof(Name));
+                }
+            }
+        }
 
-        public double DurationHours { get; set; }   // 8.5 ou 10.0
+        public TimeSpan StartTime
+        {
+            get => startTime;
+            set
+            {
+                if (startTime != value)
+                {
+                    startTime = value;
+                    OnPropertyChanged(nameof(StartTime));
+                    OnPropertyChanged(nameof(DurationHours));
+                    OnPropertyChanged(nameof(DaysOffAfterShift)); // notifica dependente
+                }
+            }
+        }
 
-        public int DaysOffAfterShift { get; set; }  // 2 se 8.5h, 3 se 10h
+        public TimeSpan EndTime
+        {
+            get => endTime;
+            set
+            {
+                if (endTime != value)
+                {
+                    endTime = value;
+                    OnPropertyChanged(nameof(EndTime));
+                    OnPropertyChanged(nameof(DurationHours));
+                    OnPropertyChanged(nameof(DaysOffAfterShift)); // notifica dependente
+                }
+            }
+        }
 
-        public ICollection<WorkSchedule> WorkSchedules { get; set; } // 1:N Um ShiftType pode estar em muitos WorkSchedules
+        public double DurationHours
+        {
+            get
+            {
+                var duration = EndTime - StartTime;
+                if (duration.TotalHours < 0) // passou da meia-noite
+                    duration += TimeSpan.FromHours(24);
+                return Math.Round(duration.TotalHours, 2);
+            }
+        }
 
+        // calculado dinamicamente a partir da duração
+        public int DaysOffAfterShift => DurationHours <= 8.5 ? 2 : 3;
+
+        public ICollection<WorkSchedule> WorkSchedules { get; set; }
+
+        protected void OnPropertyChanged(string propertyName)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

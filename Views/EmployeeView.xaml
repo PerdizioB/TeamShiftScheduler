@@ -26,6 +26,10 @@
             </StackPanel>
             <StackPanel Margin="0 0 10 0">
                 <TextBlock Text="Position"/>
+                <TextBox Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}" Width="200"/>
+            </StackPanel>
+            <StackPanel Margin="0 0 10 0">
+                <TextBlock Text="Role"/>
                 <TextBox Text="{Binding Role, UpdateSourceTrigger=PropertyChanged}" Width="200"/>
             </StackPanel>
             <StackPanel VerticalAlignment="Bottom">
@@ -33,6 +37,7 @@
                 <Button Content="Delete" Width="80" Command="{Binding DeleteCommand}"/>
             </StackPanel>
         </StackPanel>
+
 
         <!-- Lista de funcionários -->
         <DataGrid Grid.Row="1"
@@ -44,7 +49,10 @@
                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
                 <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
                 <DataGridTextColumn Header="Position" Binding="{Binding Position}" Width="*" />
+                <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="*" />
+
             </DataGrid.Columns>
+            
         </DataGrid>
     </Grid>
 </Window>

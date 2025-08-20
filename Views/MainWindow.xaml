@@ -8,11 +8,11 @@
         <viewModels:MainViewModel />
     </Window.DataContext>
 
-    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Button Content="Open Employees" Width="150" Height="40" 
+                Command="{Binding OpenEmployeeCommand}" Margin="0,0,0,10"/>
 
-        <Button Content="Open Employees" Width="150" Height="40" Command="{Binding OpenEmployeeCommand}" />
-
-        <Button Content="Open Shift Types" Width="150" Height="40" Command="{Binding OpenShiftTypeCommand}" />
-
+        <Button Content="Open Shift Types" Width="150" Height="40" 
+                Command="{Binding OpenShiftTypeCommand}"/>
     </StackPanel>
 </Window>

@@ -63,12 +63,6 @@ namespace TeamShiftScheduler.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("DaysOffAfterShift")
-                        .HasColumnType("int");
-
-                    b.Property<double>("DurationHours")
-                        .HasColumnType("float");
-
                     b.Property<TimeSpan>("EndTime")
                         .HasColumnType("time");
 

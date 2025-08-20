@@ -11,6 +11,8 @@ namespace TeamShiftScheduler.ViewModels
     {
         private string name;
         private string role;
+        private string position;
+
         private Employee selectedEmployee;
 
         public string Name
@@ -24,6 +26,15 @@ namespace TeamShiftScheduler.ViewModels
         }
 
         public string Role
+        {
+            get => role;
+            set
+            {
+                role = value;
+                OnPropertyChangedAndRaiseCanExecute();
+            }
+        }
+        public string Position
         {
             get => role;
             set
@@ -77,7 +88,12 @@ namespace TeamShiftScheduler.ViewModels
         private void AddEmployee()
         {
             using var context = new AppDbContext();
-            var employee = new Employee { Name = Name, Position = Role };
+            var employee = new Employee {
+
+                Name = Name,
+                Position = Position,
+                Role = Role
+            };
             context.Employees.Add(employee);
             context.SaveChanges();
 

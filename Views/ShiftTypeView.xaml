@@ -1,47 +1,36 @@
 ﻿<UserControl x:Class="TeamShiftScheduler.Views.ShiftTypeView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:TeamShiftScheduler.ViewModels"
-             xmlns:local="clr-namespace:TeamShiftScheduler.Converters"
-             >
-    <UserControl.Resources>
-        <!-- Converter que retorna true se o valor não for null -->
-        <local:NullToBoolConverter x:Key="NullToBoolConverter"/>
-    </UserControl.Resources>
-
-    <UserControl.DataContext>
-        <vm:ShiftTypeViewModel />
-    </UserControl.DataContext>
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="400" d:DesignWidth="600">
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock Text="Shift Types" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
-
-        <!-- DataGrid para exibir ShiftTypes -->
-        <DataGrid Grid.Row="1" ItemsSource="{Binding ShiftTypes}" 
+        <!-- Lista de shifts -->
+        <DataGrid ItemsSource="{Binding ShiftTypes}" 
                   SelectedItem="{Binding SelectedShiftType, Mode=TwoWay}" 
-                  AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
-                <DataGridTextColumn Header="Start Time" Binding="{Binding StartTime}" Width="100"/>
-                <DataGridTextColumn Header="End Time" Binding="{Binding EndTime}" Width="100"/>
-                <DataGridTextColumn Header="Duration (hours)" Binding="{Binding DurationHours}" Width="120"/>
-                <DataGridTextColumn Header="Days Off" Binding="{Binding DaysOffAfterShift}" Width="80"/>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name, Mode=TwoWay}" Width="*" />
+                <DataGridTextColumn Header="Start" Binding="{Binding StartTime, Mode=TwoWay, StringFormat=hh\\:mm}" Width="100" />
+                <DataGridTextColumn Header="End" Binding="{Binding EndTime, Mode=TwoWay, StringFormat=hh\\:mm}" Width="100" />
+                <DataGridTextColumn Header="Duration (h)" Binding="{Binding DurationHours}" IsReadOnly="True" Width="100"/>
+                <DataGridTextColumn Header="Days Off" Binding="{Binding DaysOffAfterShift}" IsReadOnly="True" Width="80"/>
             </DataGrid.Columns>
         </DataGrid>
 
         <!-- Botões -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
-            <Button Content="Add" Width="75" Command="{Binding AddShiftCommand}" Margin="0,0,10,0"/>
-            <Button Content="Update" Width="75" Command="{Binding UpdateShiftCommand}" 
-                    IsEnabled="{Binding SelectedShiftType, Converter={StaticResource NullToBoolConverter}}" Margin="0,0,10,0"/>
-            <Button Content="Delete" Width="75" Command="{Binding DeleteShiftCommand}" 
-                    IsEnabled="{Binding SelectedShiftType, Converter={StaticResource NullToBoolConverter}}"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <Button Content="Salvar" Command="{Binding AddShiftCommand}" Width="100" Margin="5"/>
+            <Button Content="Update Shift" Command="{Binding UpdateShiftCommand}" Width="100" Margin="5"/>
+            <Button Content="Delete Shift" Command="{Binding DeleteShiftCommand}" Width="100" Margin="5"/>
         </StackPanel>
     </Grid>
 </UserControl>

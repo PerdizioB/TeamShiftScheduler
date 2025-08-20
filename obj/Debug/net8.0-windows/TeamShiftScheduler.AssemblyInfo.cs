@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TeamShiftScheduler")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+053dfa13a3478f70595d4fd75dfcddc08bd264be")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+84ccdbcdfa2dd143dae31b7ec9d51d2238c7c4e0")]
 [assembly: System.Reflection.AssemblyProductAttribute("TeamShiftScheduler")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TeamShiftScheduler")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,29 +1,12 @@
-﻿using System.Windows.Input;
-using TeamShiftScheduler.Views;
+﻿using System.Windows;
 
-namespace TeamShiftScheduler.ViewModels
+namespace TeamShiftScheduler.Views
 {
-    public class MainViewModel
+    public partial class MainWindow : Window
     {
-        public ICommand OpenEmployeeCommand { get; }
-        public ICommand OpenShiftTypeCommand { get; }
-
-        public MainViewModel()
+        public MainWindow()
         {
-            OpenEmployeeCommand = new RelayCommand(OpenEmployeeView);
-            OpenShiftTypeCommand = new RelayCommand(OpenShiftTypeWindow);
-        }
-
-        private void OpenEmployeeView()
-        {
-            var window = new EmployeeView(); // abre a janela que você já tem
-            window.Show();
-        }
-
-        private void OpenShiftTypeWindow()
-        {
-            var window = new ShiftTypeWindow();
-            window.Show();
+            InitializeComponent();
         }
     }
 }
