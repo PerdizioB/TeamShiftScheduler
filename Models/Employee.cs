@@ -13,8 +13,8 @@ namespace TeamShiftScheduler.Models
         public string Role { get; set; }
         public string Position { get; set; }
         public bool Active { get; set; } = true;
-        public int ShiftTypeId { get; set; }        
-        public ShiftType ShiftType { get; set; }      
+        public int? ShiftTypeId { get; set; }        
+        public ShiftType? ShiftType { get; set; }      
     }
 
 }

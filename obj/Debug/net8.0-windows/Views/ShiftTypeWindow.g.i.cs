@@ -53,7 +53,7 @@ namespace TeamShiftScheduler.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/TeamShiftScheduler;V1.0.0.0;component/views/shifttypewindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/TeamShiftScheduler;component/views/shifttypewindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\ShiftTypeWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

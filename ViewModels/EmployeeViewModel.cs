@@ -12,8 +12,29 @@ namespace TeamShiftScheduler.ViewModels
         private string name;
         private string role;
         private string position;
-
+        public ICommand AddCommand { get; }
+        public ICommand UpdateCommand { get; }
+        public ICommand DeleteCommand { get; }
+        public ObservableCollection<Employee> Employees { get; set; } = new();
+        public ObservableCollection<ShiftType> ShiftTypes { get; set; }
         private Employee selectedEmployee;
+        private ShiftType selectedShiftType;
+
+
+        public ShiftType SelectedShiftType
+        {
+            get => selectedShiftType;
+            set
+            {
+                selectedShiftType = value;
+                if (SelectedEmployee != null && value != null)
+                {
+                    SelectedEmployee.ShiftTypeId = value.Id;
+                    SelectedEmployee.ShiftType = value;
+                }
+                OnPropertyChanged(nameof(SelectedShiftType));
+            }
+        }
 
         public string Name
         {
@@ -36,10 +57,10 @@ namespace TeamShiftScheduler.ViewModels
         }
         public string Position
         {
-            get => role;
+            get => position;
             set
             {
-                role = value;
+                position = value;
                 OnPropertyChangedAndRaiseCanExecute();
             }
         }
@@ -49,29 +70,27 @@ namespace TeamShiftScheduler.ViewModels
             get => selectedEmployee;
             set
             {
-                selectedEmployee = value;
-                OnPropertyChangedAndRaiseCanExecute();
-
-                if (value != null)
-                {
-                    Name = value.Name;
-                    Role = value.Position;
+               
+                    selectedEmployee = value;
+                    OnPropertyChanged(nameof(SelectedEmployee));
                 }
             }
-        }
-
-        public ObservableCollection<Employee> Employees { get; set; } = new();
-
-        public ICommand AddCommand { get; }
-        public ICommand UpdateCommand { get; }
-        public ICommand DeleteCommand { get; }
+       
 
         public EmployeeViewModel()
         {
+
             AddCommand = new RelayCommand(AddEmployee, CanAdd);
             UpdateCommand = new RelayCommand(UpdateEmployee, CanUpdate);
             DeleteCommand = new RelayCommand(DeleteEmployee, CanDelete);
             LoadEmployees();
+            LoadShiftTypes();
+            using (var context = new AppDbContext())
+            {
+                ShiftTypes = new ObservableCollection<ShiftType>(context.ShiftTypes.ToList());
+            } ;
+
+
         }
 
         private void LoadEmployees()
@@ -81,6 +100,11 @@ namespace TeamShiftScheduler.ViewModels
             foreach (var emp in context.Employees)
                 Employees.Add(emp);
         }
+        private void LoadShiftTypes()
+        {
+            using var context = new AppDbContext();
+            ShiftTypes = new ObservableCollection<ShiftType>(context.ShiftTypes.ToList());
+        }
 
         private bool CanAdd() =>
             !string.IsNullOrWhiteSpace(Name) && !string.IsNullOrWhiteSpace(Role);
@@ -88,11 +112,14 @@ namespace TeamShiftScheduler.ViewModels
         private void AddEmployee()
         {
             using var context = new AppDbContext();
+
             var employee = new Employee {
 
                 Name = Name,
                 Position = Position,
-                Role = Role
+                Role = Role,
+                ShiftTypeId= SelectedShiftType?.Id
+
             };
             context.Employees.Add(employee);
             context.SaveChanges();
